@@ -18,6 +18,8 @@ services:
       - --mqttjson
       # Home Assistant discovery
       - --mqttint=/etc/ebusd/mqtt-hassio.cfg
+      # Keep controller gains (K/K, K/(K*h)) from being announced as temperatures
+      - '--mqttvar="type_switch-r-number=sensor,,measurement = ,K/"'
       # Only if the broker requires a login
       - --mqttuser=ebusd
       - --mqttpass=<pass>

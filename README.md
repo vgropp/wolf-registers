@@ -180,6 +180,21 @@ sets `filter-seen = 5`, which caps the priority of every message published to
 Home Assistant at 5; use `--mqttvar=filter-seen=1` to keep the generated
 priorities.
 
+The stock `mqtt-hassio.cfg` also announces every numeric value with `temp` in
+its name as a temperature, whatever its unit. Home Assistant then rejects
+controller gains such as `pi_regler_raumtemperatur_kp` (`K/K`) with `The unit
+of measurement ... is not valid together with device class temperature`. This
+option announces read values whose unit starts with `K/` as plain measurements
+instead:
+
+```yaml
+- '--mqttvar="type_switch-r-number=sensor,,measurement = ,K/"'
+```
+
+Keep both pairs of quotes in the compose file: without the inner ones, ebusd
+splits the value at its commas. `docker-compose.ebusd.yml` already contains
+this line.
+
 Write rows are only generated for parameters Wolf marks as editable (numeric
 input or selection list, not read-only). Time and date parameters are read-only
 in the generated CSV.
