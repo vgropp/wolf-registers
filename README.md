@@ -265,3 +265,19 @@ template's DTID and WRSDeviceIds, plus the read-ID checksum and write format.
 
 See [HISTORY.md](./HISTORY.md) for the original technical write-up, checksum
 investigation, write examples, and troubleshooting notes.
+
+## Credits
+
+- [DragoSavov](https://github.com/DragoSavov) wrote the
+  [original script and write-up](https://github.com/john30/ebusd/discussions/779#discussioncomment-18666323)
+  this project is based on, including the derivation of the read-ID checksum
+  and the write format.
+- hansg described the checksum polynomial `0x5C` in the
+  [FHEM forum](https://forum.fhem.de/index.php?topic=50352) back in 2017.
+- [dktzde](https://github.com/dktzde) used that polynomial to correct the
+  register IDs in their own Wolf configuration.
+- [realResi](https://github.com/realResi) pointed out this earlier history and
+  [confirmed the checksum and write format](https://github.com/john30/ebusd/discussions/779#discussioncomment-20743115)
+  on a Wolf CGG-2 with a first-generation BM.
+- [zivillian/ism7mqtt](https://github.com/zivillian/ism7mqtt) provides the
+  Wolf parameter metadata.
